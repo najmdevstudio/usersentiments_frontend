@@ -11,7 +11,7 @@ export interface ChatRequest {
 
 export interface ChatResponseDto {
   userMessage: string;
-  sentiment: SentimentType;
+  sentimentType: SentimentType;
   response: string;
   ticketId: string | null;
 }

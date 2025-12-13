@@ -12,18 +12,14 @@ export function MetricsPanel() {
     async function load() {
       try {
         const data = await fetchMetricsSummary();
-        if (isMounted) {
-          setMetrics(data);
-        }
+        if (isMounted) setMetrics(normalizeMetrics(data));
       } catch (e: any) {
-        if (isMounted) {
-          setError(e.message ?? "Failed to load metrics");
-        }
+        if (isMounted) setError(e.message ?? "Failed to load metrics");
       }
     }
 
     load();
-    const id = setInterval(load, 10000); // refresh every 10s
+    const id = setInterval(load, 10000);
     return () => {
       isMounted = false;
       clearInterval(id);
@@ -34,7 +30,9 @@ export function MetricsPanel() {
     <div className="border border-slate-800 rounded-xl bg-slate-900/70 p-4 mt-2">
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-sm font-semibold text-slate-100">Live Metrics</h3>
-        <span className="text-[10px] text-slate-500">from Prometheus</span>
+        <span className="text-[10px] text-slate-500">
+          from Prometheus / Micrometer
+        </span>
       </div>
 
       {error && <p className="text-xs text-rose-400 mb-2">{error}</p>}
@@ -72,4 +70,13 @@ function MetricTile({ label, value }: { label: string; value: string }) {
       <span className="text-sm font-semibold text-slate-100">{value}</span>
     </div>
   );
+}
+
+function normalizeMetrics(m: MetricsSummary): MetricsSummary {
+  return {
+    totalConversations: m.totalConversations ?? 0,
+    successRate: Number.isFinite(m.successRate) ? m.successRate : 0,
+    avgLatencyMs: Number.isFinite(m.avgLatencyMs) ? m.avgLatencyMs : 0,
+    complaintRate: Number.isFinite(m.complaintRate) ? m.complaintRate : 0,
+  };
 }

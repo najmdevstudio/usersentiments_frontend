@@ -20,7 +20,7 @@ function sentimentColor(sentiment: SentimentType): string {
 }
 
 export function ResponseCard({ response }: Props) {
-  const badgeClass = sentimentColor(response.sentiment);
+  const badgeClass = sentimentColor(response.sentimentType);
 
   return (
     <div className="border border-slate-800 rounded-xl bg-slate-900/70 p-4 flex flex-col gap-3">
@@ -29,7 +29,7 @@ export function ResponseCard({ response }: Props) {
         <span
           className={`text-xs px-2.5 py-1 rounded-full border ${badgeClass}`}
         >
-          {response.sentiment}
+          {response.sentimentType}
         </span>
       </header>
 
